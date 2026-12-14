@@ -1,0 +1,41 @@
+name: Build totalmods_64bit (.so)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download AML headers
+        run: |
+          curl -L -o aml.zip https://github.com/RusJJ/AndroidModLoader/archive/refs/heads/main.zip
+          unzip -q aml.zip
+          rm -rf ./mod
+          mv AndroidModLoader-main/mod ./mod
+          rm -rf aml.zip AndroidModLoader-main
+
+      - name: Download SAUtils header
+        run: |
+          curl -L -o isautils.h https://github.com/AndroidModLoader/SAUtils/raw/main/isautils.h
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r24
+          local-cache: false
+
+      - name: Compile libtotalmods_64bit.so
+        run: |
+          ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=./Android.mk NDK_APPLICATION_MK=./Application.mk
+
+      - name: Upload libtotalmods_64bit.so
+        uses: actions/upload-artifact@v4
+        with:
+          name: libtotalmods_64bit-arm64-v8a
+          path: ./libs/arm64-v8a/libtotalmods_64bit.so
