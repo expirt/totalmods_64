@@ -102,7 +102,7 @@ struct DynMediaNdk {
     #endif
 #endif
 
-MYMODCFG(net.ahmed.totalmods, TotalMods_64bit, 5.3, Ahmed)
+MYMODCFG(net.ahmed.totalmods, TotalMods_64bit, 5.4, Ahmed)
 BEGIN_DEPLIST()
     ADD_DEPENDENCY_VER(net.rusjj.aml, 1.0.0.6)
     ADD_DEPENDENCY_VER(net.rusjj.gtasa.utils, 1.3.0)
@@ -2898,7 +2898,7 @@ void Hook_MarkTarget(int index, CVector pos, uint8_t r, uint8_t g, uint8_t b, ui
     if (Orig_MarkTarget) Orig_MarkTarget(index, pos, r, g, b, a, size, bPulsate);
 }
 
-void OnPlayerUpdate(uint32_t playerInfo)
+void OnPlayerUpdate(uintptr_t playerInfo)
 {
     if (!sautils) return;
     if (!sautils->ScriptCommand(&CMD_IS_PLAYER_DEFINED, 0)) return;
